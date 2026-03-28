@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis de Viabilidad: Agencia de Caregivers en Colombia</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a1a; line-height: 1.7; }
+.container { max-width: 920px; margin: 0 auto; padding: 40px 24px; }
+h1 { font-size: 2em; color: #1e3a5f; margin-bottom: 8px; }
+h2 { font-size: 1.4em; color: #1e3a5f; margin: 40px 0 16px; border-bottom: 2px solid #1e3a5f; padding-bottom: 8px; }
+h3 { font-size: 1.1em; color: #2c5282; margin: 24px 0 12px; }
+h4 { font-size: 1em; color: #2d3748; margin: 16px 0 8px; }
+p { margin-bottom: 12px; }
+ul, ol { margin: 8px 0 12px 24px; }
+li { margin-bottom: 4px; }
+.subtitle { color: #4a5568; font-size: 0.95em; margin-bottom: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
+.toc { background: #eef2f7; border-left: 4px solid #1e3a5f; padding: 20px 24px; margin: 24px 0 40px; border-radius: 4px; }
+.toc h3 { margin-top: 0; color: #1e3a5f; }
+.toc ol { margin-left: 20px; }
+.toc a { color: #2c5282; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.9em; }
+th { background: #1e3a5f; color: white; padding: 10px 12px; text-align: left; }
+td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+tr:nth-child(even) td { background: #f1f5f9; }
+.supuesto { background: #fff3cd; color: #856404; padding: 2px 7px; border-radius: 3px; font-size: 0.78em; font-weight: 700; display: inline-block; margin: 0 2px; white-space: nowrap; }
+.verified { background: #d4edda; color: #155724; padding: 2px 7px; border-radius: 3px; font-size: 0.78em; font-weight: 700; display: inline-block; margin: 0 2px; white-space: nowrap; }
+.alert-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 14px 18px; margin: 16px 0; border-radius: 4px; }
+.info-box { background: #e8f4f8; border-left: 4px solid #2196f3; padding: 14px 18px; margin: 16px 0; border-radius: 4px; }
+.success-box { background: #d4edda; border-left: 4px solid #28a745; padding: 14px 18px; margin: 16px 0; border-radius: 4px; }
+.section-footer { background: #f0f4f8; border-radius: 6px; padding: 16px 20px; margin: 24px 0; font-size: 0.9em; }
+.section-footer strong { display: block; margin-bottom: 4px; color: #1e3a5f; }
+.badge-red { background: #f8d7da; color: #721c24; padding: 2px 7px; border-radius: 3px; font-size: 0.8em; font-weight: 700; }
+.badge-yellow { background: #fff3cd; color: #856404; padding: 2px 7px; border-radius: 3px; font-size: 0.8em; font-weight: 700; }
+.badge-green { background: #d4edda; color: #155724; padding: 2px 7px; border-radius: 3px; font-size: 0.8em; font-weight: 700; }
+blockquote { border-left: 4px solid #1e3a5f; padding: 12px 18px; margin: 16px 0; background: #eef2f7; font-style: italic; }
+code { background: #e2e8f0; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 32px 0; }
+@media (max-width: 640px) { table { font-size: 0.8em; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Análisis de Viabilidad</h1>
+<h1>Agencia de Caregivers en Colombia</h1>
+<div class="subtitle">Documento de trabajo para decisión de inversión &nbsp;|&nbsp; Marzo 2026<br>
+<em>Datos verificados con fuentes primarias. Supuestos marcados explícitamente.</em></div>
+
+<div class="toc">
+<h3>Tabla de Contenidos</h3>
+<ol>
+<li><a href="#preambulo">Mapeo de modelos de negocio</a></li>
+<li><a href="#s1">Contexto demográfico y tendencias de demanda</a></li>
+<li><a href="#s2">Definición y tamaño del mercado (TAM/SAM/SOM)</a></li>
+<li><a href="#s3">Análisis de oferta y competencia</a></li>
+<li><a href="#s4">Oferta de talento: el lado del cuidador</a></li>
+<li><a href="#s5">Entorno regulatorio y laboral</a></li>
+<li><a href="#s6">Modelo financiero preliminar</a></li>
+<li><a href="#s7">Análisis de riesgos</a></li>
+<li><a href="#s8">Oportunidades y diferenciación</a></li>
+<li><a href="#s9">Veredicto y próximos pasos</a></li>
+<li><a href="#s10">MVP y roadmap a 6 meses</a></li>
+</ol>
+</div>
+
+<h2 id="preambulo">PREÁMBULO: Mapeo de Modelos de Negocio</h2>
+<p>Antes de analizar, hay que entender que "agencia de caregivers" no es un modelo único. Hay cuatro estructuras con riesgos y márgenes radicalmente distintos:</p>
+<table>
+<tr><th>Modelo</th><th>Empleador del cuidador</th><th>Riesgo laboral</th><th>Margen bruto típico</th><th>Capex inicial</th></tr>
+<tr><td>Colocación pura</td><td>La familia</td><td>Bajo</td><td>15–25% (fee único)</td><td>Bajo</td></tr>
+<tr><td><strong>Agencia empleadora</strong></td><td><strong>La agencia</strong></td><td><strong>Alto</strong></td><td><strong>25–45%</strong></td><td><strong>Medio-alto</strong></td></tr>
+<tr><td>Plataforma/marketplace</td><td>Cuidador (contratista)</td><td>Medio</td><td>15–30% (comisión)</td><td>Alto</td></tr>
+<tr><td>Especializada (Alzheimer, UCI)</td><td>Variable</td><td>Variable</td><td>35–55%</td><td>Medio</td></tr>
+</table>
+<div class="info-box"><strong>Modelo analizado en profundidad: Híbrido empleadora + colocación</strong><br>
+Es el que dominan los jugadores colombianos activos. La regulación colombiana no distingue claramente al intermediario del empleador en cuidado domiciliario, generando riesgo de solidaridad laboral para quien actúa como simple colocador sin hacer aportes prestacionales. Además, la propuesta de valor al cliente se construye sobre confianza y continuidad — difícil de sostener con cuidadores 100% independientes.</div>
+
+<h2 id="s1">1. Contexto Demográfico y Tendencias de Demanda</h2>
+<h3>Cifras verificadas <span class="verified">VERIFICADO</span></h3>
+<ul>
+<li>Colombia define adulto mayor como persona de 60 años o más. <em>[DANE, nota estadística oct-2022]</em></li>
+<li>Para 2050, adultos mayores = <strong>25% de la población total</strong>, equivalente a <strong>14.9 millones de personas</strong>. <em>[UNFPA Colombia]</em></li>
+<li>Esperanza de vida: de 71 años (2000) a <strong>77 años (2024)</strong>. <em>[Infobae, jul-2025]</em></li>
+<li>En 2070, <strong>uno de cada tres colombianos</strong> tendrá más de 75 años.</li>
+<li>El <strong>54.7% del cuidado</strong> de adultos mayores recae en un integrante del hogar; el <strong>8.8% no tiene ningún cuidador</strong>. <em>[Scielo, análisis de encuestas de calidad de vida Colombia]</em></li>
+<li>El <strong>36% de los cuidadores informales</strong> realizan cuidados personales básicos (AVD). <em>[Minsalud, SABE Colombia 2015]</em></li>
+<li>El <strong>15.3% de personas mayores</strong> tiene al menos una limitación permanente. <em>[Scielo]</em></li>
+<li>Promedio personas por hogar: de ~4.5 (años 90) a ~<strong>3.1 (2022)</strong>. <em>[DANE]</em></li>
+<li>Tasa de participación laboral femenina: de 43% (2000) a ~<strong>56% (2023)</strong>. <em>[DANE]</em></li>
+</ul>
+
+<h3>Tendencias estructurales que aceleran la demanda</h3>
+<table>
+<tr><th>Vector</th><th>Descripción</th><th>Horizonte</th></tr>
+<tr><td>Envejecimiento acelerado</td><td>Pirámide demográfica invirtiéndose, proceso irreversible en 25 años</td><td>Estructural, largo plazo</td></tr>
+<tr><td>Reducción del tamaño familiar</td><td>Menos hermanos para repartir la carga. Más hijos únicos.</td><td>Ya presente</td></tr>
+<tr><td>Mujer al mercado laboral</td><td>La cuidadora informal gratuita desaparece; demanda formal crece.</td><td>Ya presente, se acelera</td></tr>
+<tr><td>Dispersión familiar</td><td>Hijos en otras ciudades o el exterior. Adulto mayor queda solo.</td><td>Ya presente</td></tr>
+</table>
+
+<div class="section-footer">
+<strong>Lo que sé con certeza:</strong> Cifras demográficas DANE/UNFPA verificadas. Dato SABE 2015 sobre carga del cuidado. Tendencias estructurales documentadas en múltiples fuentes.
+<strong>Lo que estoy asumiendo:</strong> Tasa de participación laboral femenina 2024 no verificada exactamente para este análisis.
+<strong>Lo que necesito validar:</strong> SABE Colombia 2023 si fue publicado; ENCV DANE con módulo de discapacidad más reciente; porcentaje exacto de cuidado formal vs. informal post-COVID.
+</div>
+
+<h2 id="s2">2. Definición y Tamaño del Mercado</h2>
+<h3>¿Quién contrata caregivers en Colombia hoy?</h3>
+<table>
+<tr><th>Pagador</th><th>Relevancia para agencia privada</th><th>Notas</th></tr>
+<tr><td><strong>Familia directa</strong></td><td>⭐⭐⭐⭐⭐ Principal</td><td>Motor del mercado privado. Paga de su bolsillo.</td></tr>
+<tr><td>Medicina prepagada</td><td>⭐⭐⭐ Canal de alianza</td><td>Coomeva, Colmédica, Sanitas ofrecen atención domiciliaria médica, no cuidado continuo. Oportunidad de alianza.</td></tr>
+<tr><td>Seguros de salud</td><td>⭐⭐ Marginal</td><td>Cubren médico en casa, urgencias. Raramente cuidador de largo plazo.</td></tr>
+<tr><td>EPS (régimen contributivo)</td><td>⭐ Muy marginal</td><td>Cubre atención domiciliaria médica (Res. 3100/2019), no cuidado continuo no médico.</td></tr>
+<tr><td>ARL</td><td>⭐ Nicho pequeño</td><td>Solo pacientes en recuperación post-accidente laboral.</td></tr>
+<tr><td>Clínicas post-alta</td><td>⭐⭐⭐ B2B emergente</td><td>Canal institucional estratégico: clínicas refieren pacientes que necesitan continuidad de cuidado.</td></tr>
+<tr><td>ICBF / Colombia Mayor</td><td>❌ No aplica</td><td>Beneficiarios estratos 1-2. No son clientes privados.</td></tr>
+</table>
+
+<h3>Segmentación por NSE y disposición a pagar <span class="supuesto">SUPUESTO</span></h3>
+<table>
+<tr><th>Estrato</th><th>Tipo de contratación</th><th>Tarifa mensual estimada</th><th>Observaciones</th></tr>
+<tr><td>1-2</td><td>Informal familiar / ninguno</td><td>N/A</td><td>Mercado público (Colombia Mayor, ICBF)</td></tr>
+<tr><td>3</td><td>Informal directo (sin prestaciones)</td><td>$700K–$1.1M COP</td><td>Principal competidor: informalidad</td></tr>
+<tr><td>4</td><td>Informal o semi-formal</td><td>$1.0M–$1.8M COP</td><td>Zona de tensión. Algunos contratan agencia.</td></tr>
+<tr><td>5-6</td><td>Agencia formal / empleador con prestaciones</td><td>$2.5M–$4.5M COP</td><td><strong>Mercado objetivo de la agencia</strong></td></tr>
+<tr><td>Alto (medicina prepagada)</td><td>Cuidado especializado / enfermero</td><td>$4.5M–$8M+ COP</td><td>Segmento premium</td></tr>
+</table>
+
+<h3>TAM / SAM / SOM <span class="supuesto">SUPUESTO</span></h3>
+<div class="alert-box">Todos los números de esta sección son estimaciones de orden de magnitud con metodología explícita. No deben usarse para un modelo de inversión sin validación primaria.</div>
+<table>
+<tr><th>Nivel</th><th>Definición</th><th>Estimación</th><th>Metodología</th></tr>
+<tr><td><strong>TAM</strong></td><td>Total de personas que potencialmente requieren cuidado domiciliario</td><td>1.5–1.9 millones</td><td>~7.5M adultos mayores × 20-25% con dependencia funcional. Base: UNFPA + estándar OPS.</td></tr>
+<tr><td><strong>SAM</strong></td><td>Con capacidad de pago privado y disposición a usar servicio formal</td><td>150.000–265.000</td><td>TAM × 25-35% NSE 3-6 × 40% que considera agencia formal.</td></tr>
+<tr><td><strong>SOM</strong></td><td>Capturable por un nuevo jugador a 3 años (2 ciudades)</td><td>1.500–8.000 clientes</td><td>1–3% del SAM. Comparable con trayectorias de TCuida y CBS.</td></tr>
+</table>
+<p><strong>Valorización del SOM:</strong> A $3.5M COP/mes por cliente → <strong>$5.25B–$28B COP/mes en MRR a 3 años</strong> <span class="supuesto">SUPUESTO</span></p>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> Estructura de pagadores. Costos laborales verificados. Resolución 3100/2019.
+<strong>Lo que asumo:</strong> Tasas de penetración del mercado formal. Tarifas al cliente (no publicadas por competidores). Porcentaje NSE con capacidad de pago.
+<strong>Lo que necesito validar:</strong> Mystery shopping de tarifas reales. Tamaño del mercado B2B institucional en Colombia.
+</div>
+
+<h2 id="s3">3. Análisis de Oferta y Competencia</h2>
+<h3>Actores formales identificados en Colombia</h3>
+<table>
+<tr><th>Empresa</th><th>Modelo</th><th>Ciudades</th><th>Diferenciador declarado</th><th>Antigüedad</th></tr>
+<tr><td><strong>TCuida</strong></td><td>Empleadora (aux. enfermería + cuidadores)</td><td>Bogotá, Medellín, Cali, Barranquilla</td><td>Equipo mixto; tienda bioseguridad</td><td>~8 años</td></tr>
+<tr><td><strong>Dame Una Mano</strong></td><td>Plataforma con selección rigurosa</td><td>Bogotá</td><td>"9 filtros de seguridad"</td><td>~5 años</td></tr>
+<tr><td><strong>Fundación CBS</strong></td><td>Empleadora / fundación</td><td>Nacional</td><td>25 años de trayectoria</td><td>25+ años</td></tr>
+<tr><td><strong>CuidadoAdultoMayor.com</strong></td><td>Agencia / plataforma</td><td>Bogotá</td><td>Especialización geriátrica</td><td>N/D</td></tr>
+</table>
+
+<div class="info-box"><strong>El competidor más relevante: la informalidad</strong><br>
+El mayor competidor no es otra agencia. Es la contratación directa informal: familia consigue cuidadora por recomendación, sin verificación real, sin contrato laboral, sin plan de reemplazo. Precio: $700K–$1.5M COP/mes (30–50% más barato que agencia formal).</div>
+
+<h3>Brechas evidentes del mercado colombiano</h3>
+<table>
+<tr><th>Brecha</th><th>Descripción</th><th>Dificultad de resolución</th></tr>
+<tr><td>Verificación real de antecedentes</td><td>El proceso no está estandarizado ni auditado en ningún jugador actual</td><td>Media</td></tr>
+<tr><td>Formación especializada</td><td>Escasez de cuidadores certificados para Alzheimer, demencia severa, ACV</td><td>Alta</td></tr>
+<tr><td>Continuidad del cuidador</td><td>Alta rotación rompe la continuidad que las familias valoran</td><td>Media</td></tr>
+<tr><td>Cobertura nocturna y 24/7</td><td>Oferta muy limitada para turnos nocturnos</td><td>Alta</td></tr>
+<tr><td>Ciudades intermedias</td><td>Bucaramanga, Pereira, Manizales: prácticamente sin oferta formal</td><td>Media</td></tr>
+<tr><td>Tecnología de seguimiento</td><td>Ningún jugador colombiano ofrece tracking de visitas, reportes digitales</td><td>Media-Alta</td></tr>
+</table>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> Jugadores identificados por nombre, ciudades y modelo general. Ausencia de Care.com en Colombia.
+<strong>Lo que asumo:</strong> Tamaño de los jugadores (sin datos financieros públicos). Brechas del mercado por observación de sus propuestas de valor.
+<strong>Lo que necesito validar:</strong> Tarifas reales de cada competidor (mystery shopping). Tasa de rotación de clientes de TCuida.
+</div>
+
+<h2 id="s4">4. Oferta de Talento: El Lado del Cuidador</h2>
+<h3>Formación en Colombia</h3>
+<ul>
+<li><strong>SENA:</strong> Programa "Técnico en Asistencia Integral a Personas Mayores" (nacional, gratuito). Cursos cortos virtuales y presenciales. Programa de certificación de competencias para cuidadores informales. <em>[Minsalud/SENA]</em></li>
+<li><strong>IES privadas:</strong> Técnico y tecnológico en auxiliar de enfermería (2-3 semestres) con módulos de cuidado geriátrico.</li>
+<li><strong>Capacidad de producción anual:</strong> <span class="supuesto">SUPUESTO</span> No hay dato exacto disponible. Existe un gran pool de cuidadores informales sin certificación formal — oportunidad de reclutamiento vía programa de certificación SENA.</li>
+</ul>
+
+<h3>Perfil sociodemográfico del cuidador <span class="supuesto">SUPUESTO</span></h3>
+<table>
+<tr><th>Característica</th><th>Perfil típico</th></tr>
+<tr><td>Género</td><td>Predominantemente mujeres (&gt;85%)</td></tr>
+<tr><td>Edad</td><td>25-50 años</td></tr>
+<tr><td>Estrato</td><td>1-3 principalmente</td></tr>
+<tr><td>Nivel educativo</td><td>Bachillerato completo a técnico</td></tr>
+<tr><td>Motivación principal</td><td>Ingreso estable; experiencia previa cuidando familiares propios</td></tr>
+</table>
+
+<h3>Salarios de mercado (Colombia 2025) <span class="verified">VERIFICADO</span></h3>
+<table>
+<tr><th>Perfil</th><th>Salario mensual neto</th><th>Fuente</th></tr>
+<tr><td>Auxiliar de enfermería (promedio)</td><td>~$1.216.091 COP</td><td>Computrabajo 2025 (27.561 registros reportados)</td></tr>
+<tr><td>Auxiliar de enfermería (rango bajo)</td><td>~$295.000–$800.000 COP</td><td>Computrabajo 2025</td></tr>
+<tr><td>Auxiliar de enfermería (rango alto)</td><td>~$2.104.000 COP</td><td>Computrabajo 2025</td></tr>
+<tr><td>Cuidador sin certificación técnica</td><td>~$800.000–$1.200.000 COP</td><td><span class="supuesto">SUPUESTO</span> mercado informal</td></tr>
+</table>
+
+<h3>Rotación: el riesgo central</h3>
+<div class="alert-box">
+<strong>Benchmark internacional verificado (EE.UU.):</strong><br>
+• Tasa de rotación anual 2023: <strong>79.2%</strong> [Activated Insights Benchmarking Report 2024, citado por HCAOA]<br>
+• Tasa de rotación anual 2025: <strong>75%</strong> [Activated Insights 2025, citado por HHAeXchange]<br>
+• Reclutamiento vía Indeed: 88% de rotación (la peor fuente para retención)<br><br>
+<strong>Colombia:</strong> <span class="supuesto">SUPUESTO</span> Estimación conservadora: 35–50% anual en operaciones formales colombianas (menor movilidad laboral que EE.UU., pero alta presión del mercado informal).
+</div>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> SENA forma cuidadores técnicos. Salario de mercado auxiliar enfermería ~$1.2M COP neto. Rotación EE.UU. 75-79% (benchmark).
+<strong>Lo que asumo:</strong> Perfil sociodemográfico por analogía regional. Rotación colombiana 35-50%.
+<strong>Lo que necesito validar:</strong> Estadísticas SENA de egresados en programas de adulto mayor. Tasa de rotación real en TCuida o CBS (entrevista directa).
+</div>
+
+<h2 id="s5">5. Entorno Regulatorio y Laboral</h2>
+<h3>Marco legal para agencias de colocación</h3>
+<p>Las agencias de empleo están reguladas por el <strong>Decreto 1072 de 2015</strong> (Código Único Reglamentario del Trabajo). Para operar como agencia de colocación: registro ante la UAESPE (Unidad Administrativa Especial del Servicio Público de Empleo). Es una barrera de entrada baja.</p>
+
+<h3>Colocación pura vs. agencia empleadora</h3>
+<table>
+<tr><th>Dimensión</th><th>Colocación pura</th><th>Agencia empleadora directa</th></tr>
+<tr><td>Empleador del cuidador</td><td>La familia del cliente</td><td>La agencia</td></tr>
+<tr><td>Carga prestacional</td><td>La familia (con riesgo de no pagarla)</td><td>La agencia</td></tr>
+<tr><td>Riesgo de solidaridad laboral</td><td><span class="badge-red">ALTO</span> Si la familia no paga, el cuidador puede demandar a la agencia</td><td><span class="badge-green">BAJO</span> La agencia es el empleador directo</td></tr>
+<tr><td>Control operativo</td><td>Limitado</td><td>Total</td></tr>
+<tr><td>Margen potencial</td><td>Menor (fee único)</td><td>Mayor (mark-up mensual recurrente)</td></tr>
+</table>
+
+<h3>Cooperativas de Trabajo Asociado (CTA)</h3>
+<div class="alert-box">El TAC confirmó en 2025 sanciones a cooperativas que operaban como esquemas de tercerización laboral prohibida. El Ministerio del Trabajo ha emitido criterios de uso ilegal de CTA. <strong>Recomendación: evitar el modelo CTA.</strong> El riesgo regulatorio supera el ahorro en prestaciones.</div>
+
+<h3>Habilitación como IPS (Resolución 3100/2019)</h3>
+<div class="success-box">Para el MVP de cuidadores básicos (no médicos), la habilitación como IPS <strong>NO es necesaria</strong>. Los cuidadores no realizan actos médicos.<br><br>
+Si se quiere agregar auxiliares de enfermería con procedimientos → habilitación obligatoria. Recomendación: iniciar sin ella, agregar en fase 2.</div>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> Marco D-1072/2015. Resolución 3100/2019 como requisito IPS. Criterios TAC sobre CTA irregulares.
+<strong>Lo que asumo:</strong> Requisitos de registro SPE son accesibles y de bajo costo.
+<strong>Lo que necesito validar:</strong> Consulta con abogado laboralista sobre estructura óptima en el contexto de la reforma laboral actual. Costo real del proceso de habilitación IPS.
+</div>
+
+<h2 id="s6">6. Modelo Financiero Preliminar</h2>
+<h3>Costo real de contratar un cuidador (Modelo empleadora, 2025) <span class="verified">VERIFICADO</span></h3>
+<p>Basado en SMMLV 2025 = $1.423.500 COP. Perfil: cuidador certificado a 1.2× SMMLV.</p>
+<table>
+<tr><th>Concepto</th><th>Valor COP/mes</th></tr>
+<tr><td>Salario base (1.2× SMMLV)</td><td>$1.708.200</td></tr>
+<tr><td>Auxilio de transporte</td><td>$200.000</td></tr>
+<tr><td>Salud empleador (8.5%)</td><td>$145.197</td></tr>
+<tr><td>Pensión empleador (12%)</td><td>$204.984</td></tr>
+<tr><td>ARL riesgo II (1.044%)</td><td>$17.842</td></tr>
+<tr><td>Caja de compensación (4%)</td><td>$68.328</td></tr>
+<tr><td>SENA (2%)</td><td>$34.164</td></tr>
+<tr><td>ICBF (3%)</td><td>$51.246</td></tr>
+<tr><td>Cesantías (8.33%)</td><td>$159.096</td></tr>
+<tr><td>Intereses cesantías (1%)</td><td>$19.082</td></tr>
+<tr><td>Prima de servicios (8.33%)</td><td>$159.096</td></tr>
+<tr><td>Vacaciones (4.17%)</td><td>$71.232</td></tr>
+<tr><td><strong>TOTAL COSTO EMPLEADOR/MES</strong></td><td><strong>~$2.838.467</strong></td></tr>
+</table>
+<p><em>Fuente: estructura verificada con enlace.com.co. El sobrecosto empleador sobre el salario base es ~68% — dato verificado.</em></p>
+
+<h3>Margen bruto por cliente activo <span class="supuesto">SUPUESTO</span></h3>
+<table>
+<tr><th>Escenario</th><th>Tarifa mensual al cliente</th><th>Costo cuidador</th><th>Margen bruto</th></tr>
+<tr><td>Conservador</td><td>$3.5M COP</td><td>$2.84M</td><td>$660K (<strong>19%</strong>)</td></tr>
+<tr><td>Base</td><td>$4.0M COP</td><td>$2.84M</td><td>$1.16M (<strong>29%</strong>)</td></tr>
+<tr><td>Optimista</td><td>$4.5M COP</td><td>$2.84M</td><td>$1.66M (<strong>37%</strong>)</td></tr>
+</table>
+<p><strong>Benchmarks internacionales verificados:</strong> Margen bruto agencias home care EE.UU. = 30–40% [Clarify Capital 2025]; agencias bien gestionadas: 36–50% [Careswitch]. Colombia debería estar en el rango bajo (20–30%) por presión del mercado informal.</p>
+
+<h3>Punto de equilibrio operativo <span class="supuesto">SUPUESTO</span></h3>
+<table>
+<tr><th>Costos fijos mensuales</th><th>COP/mes</th></tr>
+<tr><td>Coordinador operativo (1)</td><td>$3.500.000</td></tr>
+<tr><td>Gerente/fundador</td><td>$5.000.000</td></tr>
+<tr><td>Arriendo oficina pequeña</td><td>$1.500.000</td></tr>
+<tr><td>Software + comunicaciones</td><td>$500.000</td></tr>
+<tr><td>Marketing y adquisición</td><td>$2.500.000</td></tr>
+<tr><td>Seguros + jurídico</td><td>$1.500.000</td></tr>
+<tr><td><strong>Total fijos estimados</strong></td><td><strong>~$14.500.000</strong></td></tr>
+</table>
+<p><strong>Punto de equilibrio:</strong> Con margen bruto de $1.16M/cliente (escenario base) → se necesitan <strong>~12–13 clientes activos</strong> para cubrir costos fijos.</p>
+<p><strong>Capital de arranque estimado:</strong> $110–135M COP (~$27.000–$33.000 USD) <span class="supuesto">SUPUESTO</span></p>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> Costos laborales exactos 2025. Márgenes brutos del sector EE.UU. (30-50%). Estructura de overhead mínima.
+<strong>Lo que asumo:</strong> Tarifa al cliente ($3.5M–$4.5M/mes). Costo del proceso de reclutamiento. Tasa de rotación y su costo.
+<strong>Lo que necesito validar urgente:</strong> Tarifa real de agencias colombianas (mystery shopping). Costo real por hire en el sector local.
+</div>
+
+<h2 id="s7">7. Análisis de Riesgos</h2>
+<table>
+<tr><th>Riesgo</th><th>Probabilidad</th><th>Impacto</th><th>Severidad</th></tr>
+<tr><td><strong>Alta rotación de cuidadores</strong></td><td>Alta</td><td>Alto</td><td><span class="badge-red">🔴 CRÍTICO</span></td></tr>
+<tr><td><strong>Incidente grave con paciente</strong></td><td>Media</td><td>Muy alto</td><td><span class="badge-red">🔴 CRÍTICO</span></td></tr>
+<tr><td><strong>Demanda laboral / solidaridad</strong></td><td>Media</td><td>Alto</td><td><span class="badge-red">🔴 ALTO</span></td></tr>
+<tr><td>Fuga del cliente al cuidador</td><td>Alta</td><td>Medio</td><td><span class="badge-yellow">🟡 ALTO</span></td></tr>
+<tr><td>Competencia de precio informal</td><td>Alta</td><td>Medio</td><td><span class="badge-yellow">🟡 ALTO</span></td></tr>
+<tr><td>Cambio regulatorio (reforma laboral)</td><td>Media</td><td>Medio</td><td><span class="badge-yellow">🟡 MEDIO</span></td></tr>
+<tr><td>Incapacidades y licencias</td><td>Media</td><td>Bajo-Medio</td><td><span class="badge-yellow">🟡 MEDIO</span></td></tr>
+<tr><td>Falta de talento en ciudades secundarias</td><td>Alta</td><td>Medio</td><td><span class="badge-yellow">🟡 MEDIO</span></td></tr>
+<tr><td>Mala experiencia → reputación</td><td>Baja (con proceso)</td><td>Alto</td><td><span class="badge-yellow">🟡 MEDIO</span></td></tr>
+</table>
+
+<h3>Desarrollo de los 3 riesgos más severos</h3>
+<h4>1. Rotación de Cuidadores</h4>
+<p>En EE.UU. la rotación anual es 75–79% [Activated Insights 2024-2025]. En Colombia, el mercado informal ofrece salarios similares sin obligaciones formales. Cada salida implica liquidación prestacional + 2–6 semanas de reclutamiento + riesgo de perder al cliente.</p>
+<p><strong>Mitigaciones:</strong> Salario 1.2–1.3× SMMLV; pago puntual; bonus de permanencia trimestral (~$150-250K COP); comunidad interna; reclutamiento propio (no solo Indeed). <strong>Umbral de alerta:</strong> &gt;15% de rotación en primeras 4 semanas de asignación.</p>
+
+<h4>2. Incidente Grave con Paciente</h4>
+<p>Una caída, un hurto, o un fallecimiento bajo circunstancias no claras puede destruir la reputación en días. El word-of-mouth negativo en este sector es devastador. Riesgo legal real como empleador.</p>
+<p><strong>Mitigaciones:</strong> Seguro de responsabilidad civil profesional (obligatorio); capacitación en primeros auxilios y prevención de caídas; visitas de supervisión presencial las primeras 2–4 semanas; verificación rigurosa de referencias (llamar, no leer). <strong>Umbral:</strong> Cualquier queja de conducta inadecuada → visita presencial en &lt;24 horas.</p>
+
+<h4>3. Fuga del Cliente al Cuidador</h4>
+<p>Después de 3–6 meses, la familia se encariña con "su" cuidadora y le propone contratarla directamente. Es un problema estructural del modelo.</p>
+<p><strong>Mitigaciones:</strong> Cláusula de no-contratación directa en el contrato (penalidad 3–6 meses de tarifa); más importante: hacer que el valor de la agencia esté <em>más allá del cuidador individual</em> — reemplazo garantizado, coordinador disponible, reportes de visita. Si la familia solo ve valor en la cuidadora específica, la agencia es reemplazable.</p>
+
+<div class="section-footer">
+<strong>Lo que sé:</strong> Datos de rotación EE.UU. 2024-2025. Existencia de seguros RC profesional en Colombia. Cláusulas de no-contratación usadas en el sector.
+<strong>Lo que asumo:</strong> Tasa de fuga al cuidador ~10–20% después de 6 meses (sin datos Colombia específicos). Probabilidad de incidente grave con proceso riguroso: baja.
+<strong>Lo que necesito validar:</strong> Tasa de fuga real en el mercado colombiano (entrevistas con operadores). Costo real de un seguro RC profesional para agencia de cuidadores en Colombia.
+</div>
+
+<h2 id="s8">8. Oportunidades y Diferenciación</h2>
+<h3>¿Qué hace que una agencia sea recordada y recomendada?</h3>
+<div class="info-box">En este sector, el <strong>80%+ de la adquisición de clientes viene de referidos</strong>. No de Google, no de Instagram. De la vecina que le dice a otra. La satisfacción del primer cliente es la estrategia de marketing más importante.</div>
+
+<h3>Gaps del mercado colombiano → Oportunidades reales</h3>
+<table>
+<tr><th>Brecha</th><th>Oportunidad</th><th>Dificultad</th></tr>
+<tr><td>Verificación real de antecedentes</td><td>El primero que lo haga creíblemente y lo comunique bien, gana</td><td>Media</td></tr>
+<tr><td>Formación especializada Alzheimer/demencia</td><td>Alta disposición a pagar en familias con estos diagnósticos</td><td>Alta</td></tr>
+<tr><td>Continuidad del cuidador</td><td>Familias odian el cambio constante</td><td>Media</td></tr>
+<tr><td>Tecnología de seguimiento</td><td>App simple: registro de visita, reporte diario, chat familiar</td><td>Media-Alta</td></tr>
+<tr><td>Cobertura nocturna y 24/7</td><td>Casi ningún jugador la ofrece bien</td><td>Alta</td></tr>
+<tr><td>Ciudades intermedias</td><td>Bucaramanga, Pereira, Manizales: mercado sin oferta formal</td><td>Media</td></tr>
+<tr><td>Cuidado post-quirúrgico B2B</td><td>Canal institucional con clínicas; ciclos cortos de alto valor</td><td>Media</td></tr>
+</table>
+
+<h3>Aprendizajes de mercados maduros</h3>
+<table>
+<tr><th>Mercado</th><th>Aprendizaje transferible</th><th>Relevancia Colombia</th></tr>
+<tr><td>EE.UU.</td><td>La retención de cuidadores es el KPI operativo #1. Invertir ahí antes que en marketing.</td><td>Alta</td></tr>
+<tr><td>España</td><td>Modelo empleadora domina; intermediario puro perdió terreno por riesgo laboral.</td><td>Alta</td></tr>
+<tr><td>Chile</td><td>Segmento ABC1 paga premium por certificación y continuidad. Mass market es sensible a precio.</td><td>Alta</td></tr>
+<tr><td>México</td><td>Informalidad endémica; diferenciación por confianza y verificación, no por precio.</td><td>Muy alta</td></tr>
+</table>
+
+<h2 id="s9">9. Veredicto y Próximos Pasos</h2>
+<div class="success-box">
+<strong>¿Tiene sentido explorar este negocio? Sí, con condiciones específicas.</strong><br><br>
+El mercado existe, crece estructuralmente y está subatendido. La demografía es inmodificable — los próximos 25 años son viento de cola. Los competidores existentes no han dominado el mercado; hay espacio para un operador que haga bien lo básico.
+</div>
+
+<h3>Tres condiciones que deben cumplirse</h3>
+<ol>
+<li><strong>El fundador debe tolerar la complejidad operativa cotidiana.</strong> No es un negocio de escalar y delegar rápido. Es intensivo en gestión de personas y situaciones delicadas en tiempo real.</li>
+<li><strong>Hay que resolver el problema de la rotación desde el diseño.</strong> No después. Quien retenga cuidadores con menor rotación que la media, tiene el negocio.</li>
+<li><strong>La validación debe preceder a la inversión.</strong> Los números aquí son estimaciones de orden de magnitud. Antes de comprometer $120M+ COP, confirmar al menos: tarifa real del mercado, tasa de fuga al cuidador, y disposición real de pago del NSE objetivo.</li>
+</ol>
+
+<h3>Las 5 preguntas críticas antes de comprometer capital</h3>
+<ol>
+<li><strong>¿Cuánto cobra realmente TCuida o Dame Una Mano por un cuidador de tiempo completo?</strong> (Mystery shopping esta semana — costo: $0)</li>
+<li><strong>¿Cuántas familias de estrato 4-6 en Bogotá han buscado o contratado un cuidador en los últimos 12 meses?</strong> (10 entrevistas — costo: tiempo)</li>
+<li><strong>¿Cuál es la tasa de fuga al cuidador en los primeros 6 meses?</strong> (Entrevista con un operador actual, off the record)</li>
+<li><strong>¿Cuánto cuesta realmente reclutar, verificar y capacitar un cuidador en Bogotá?</strong> (Proceso piloto con 3-5 candidatos)</li>
+<li><strong>¿La reforma laboral actual cambia materialmente los costos del modelo empleadora?</strong> (Consulta 1 hora con abogado laboralista)</li>
+</ol>
+
+<h3>Experimentos de validación de bajo costo</h3>
+<table>
+<tr><th>Experimento</th><th>Costo</th><th>Tiempo</th><th>Qué valida</th></tr>
+<tr><td>Mystery shopping a 3 competidores</td><td>$0–50K COP</td><td>1 semana</td><td>Tarifas reales de mercado</td></tr>
+<tr><td>10 entrevistas a familias con adulto mayor dependiente</td><td>$0</td><td>2 semanas</td><td>Necesidad real, disposición a pagar</td></tr>
+<tr><td>Aviso de trabajo de cuidadora en Computrabajo</td><td>~$50K COP</td><td>1 semana</td><td>Disponibilidad de talento, salario esperado</td></tr>
+<tr><td>Proceso de verificación piloto (3-5 candidatos)</td><td>$200–500K COP</td><td>2 semanas</td><td>Costo real y tiempo de verificación</td></tr>
+<tr><td>Charla con ex-empleado de TCuida o CBS</td><td>$0</td><td>1 semana</td><td>Problemas operativos reales del sector</td></tr>
+</table>
+<div class="success-box"><strong>Inversión total para validación preliminar: menos de $1M COP y 4-6 semanas.</strong></div>
+
+<h2 id="s10">10. MVP y Roadmap a 6 Meses</h2>
+<h3>10.1 Hipótesis central</h3>
+<blockquote>Las familias de estrato 4-6 en Bogotá norte están dispuestas a pagar una prima del 25–40% sobre el mercado informal ($3.5M–$4.5M/mes vs. $1.5M–$2M informal) por un cuidador verificado, con reemplazo garantizado en menos de 48 horas, y un coordinador disponible ante cualquier novedad.</blockquote>
+
+<p><strong>Mínimo de operación para probar la hipótesis:</strong> 5 clientes activos con al menos 60 días de servicio continuo.</p>
+<p><strong>Métricas que confirmarían la hipótesis en 90 días:</strong></p>
+<ul>
+<li>≥5 clientes activos pagando tarifa completa</li>
+<li>≥80% renuevan mes 2</li>
+<li>≥2 clientes llegaron por referido</li>
+<li>0 incidentes graves</li>
+<li>Rotación de cuidadores en primeras 4 semanas &lt;20%</li>
+</ul>
+
+<h3>10.2 Definición del MVP</h3>
+<table>
+<tr><th>Dimensión</th><th>Decisión</th><th>Justificación</th></tr>
+<tr><td>Ciudad</td><td>Bogotá norte (Usaquén, Suba, Chapinero)</td><td>Mayor concentración NSE objetivo. Red de contactos. Menor dispersión geográfica.</td></tr>
+<tr><td>Segmento cliente</td><td>Familia estrato 5 con adulto mayor dependencia moderada</td><td>Disposición a pagar formal. No requiere habilitación IPS. Familiar activo como prescriptor.</td></tr>
+<tr><td>Servicio</td><td>Cuidado diurno — 8h/día, 6 días/semana. Cuidador no médico certificado.</td><td>El turno más estándar. Sin habilitación IPS. Operativamente más simple.</td></tr>
+<tr><td>Promesa al cliente</td><td>"Si tu cuidadora no llega, enviamos reemplazo ese mismo día. Si en 2 semanas no estás satisfecho, cambiamos sin costo."</td><td>Verificable, diferenciadora, concreta.</td></tr>
+<tr><td>Excluido deliberadamente</td><td>Turnos nocturnos, auxiliares de enfermería, múltiples ciudades, app propia</td><td>Complejidad innecesaria en fase 1.</td></tr>
+</table>
+
+<h3>10.3 Protocolo de contingencia ante ausencia</h3>
+<p>Este protocolo es parte del MVP, no una mejora futura:</p>
+<ol>
+<li>Cuidador notifica ausencia con mínimo 4 horas de anticipación.</li>
+<li>Coordinador activa "pool de reemplazo" (mínimo 3 cuidadores identificados como disponibles).</li>
+<li>Llamada al cliente antes de las 7am para informar y confirmar el reemplazo.</li>
+<li>Si no hay reemplazo disponible: coordinador va personalmente a cubrir primeras horas.</li>
+<li>El día de la ausencia no se cobra al cliente.</li>
+</ol>
+
+<h3>10.4 Stack tecnológico MVP (costo &lt;$200 USD/mes)</h3>
+<table>
+<tr><th>Herramienta</th><th>Función</th><th>Costo</th></tr>
+<tr><td>WhatsApp Business</td><td>Comunicación con familias y cuidadores</td><td>Gratis</td></tr>
+<tr><td>Airtable / Notion</td><td>Base de datos de cuidadores, seguimiento de clientes</td><td>Gratis / bajo costo</td></tr>
+<tr><td>Google Workspace</td><td>Correo, Drive, Sheets, Calendar</td><td>~$6 USD/mes</td></tr>
+<tr><td>Wompi / PayU</td><td>Cobro digital mensual</td><td>Comisión por transacción</td></tr>
+<tr><td>Google Forms</td><td>Onboarding de cuidadores</td><td>Gratis</td></tr>
+</table>
+<p><strong>Umbral para tecnología propia:</strong> Cuando la gestión manual consuma &gt;4-6 horas/día del coordinador, con 25+ clientes activos.</p>
+
+<h3>10.5 Roadmap a 6 meses</h3>
+<table>
+<tr><th>Fase</th><th>Objetivo principal</th><th>Métricas de éxito</th><th>Criterio go/no-go</th></tr>
+<tr><td><strong>Fase 1</strong><br>Meses 1-2</td><td>Validar la hipótesis: primeros clientes pagadores</td><td>5 clientes activos 30+ días; 15 cuidadores verificados; 1 referido</td><td>Si al día 60 no hay 4 clientes activos pagando tarifa completa → revisar modelo antes de continuar</td></tr>
+<tr><td><strong>Fase 2</strong><br>Meses 3-4</td><td>Optimizar y sistematizar: primer coordinador, unit economics documentados</td><td>CAC real; LTV preliminar; margen bruto por cliente; tiempo de cobertura de vacante &lt;24h</td><td>Si margen bruto &lt;20% → identificar problema estructural antes de escalar</td></tr>
+<tr><td><strong>Fase 3</strong><br>Meses 5-6</td><td>Escalar con criterio: 30-40 clientes activos, MRR estable</td><td>MRR ~$120-160M COP; churn mensual &lt;5%; rotación cuidadores &lt;40% anualizada; NPS &gt;50</td><td>¿Está el negocio en o cerca del punto de equilibrio operativo?</td></tr>
+</table>
+
+<h3>10.6 Señales de alerta tempranas</h3>
+<table>
+<tr><th>Señal</th><th>Qué hacer</th></tr>
+<tr><td>Rotación &gt;25% en primeras 4 semanas de asignación</td><td>Revisar proceso de matching cuidador-cliente. Hablar con cuidadores que salen.</td></tr>
+<tr><td>Clientes que no renuevan mes 2 sin razón clara</td><td>Llamada de diagnóstico. Si pasa con 2+ clientes, no es ruido.</td></tr>
+<tr><td>Incapacidad de cubrir reemplazos en &lt;48 horas</td><td>Pool insuficiente. Priorizar reclutamiento antes de aceptar nuevos clientes.</td></tr>
+<tr><td>CAC &gt; ingreso del primer mes</td><td>Canal de adquisición incorrecto. Reorientar a referidos antes de gastar en publicidad.</td></tr>
+<tr><td>Quejas recurrentes sobre el mismo problema</td><td>Fallo sistémico. Detener onboarding de nuevos clientes hasta resolver.</td></tr>
+</table>
+
+<h3>10.7 Lo que NO debes hacer en los primeros 6 meses</h3>
+<ul>
+<li>No construyas tecnología propia antes de 30 clientes activos estables.</li>
+<li>No intentes cubrir más de una ciudad desde el inicio.</li>
+<li>No escales el equipo antes de documentar los procesos.</li>
+<li>No firmes contratos institucionales grandes si no tienes la capacidad operativa real.</li>
+<li>No ignores el feedback negativo de los primeros clientes — en esta etapa, todo es señal.</li>
+<li><strong>No compitas en precio con la informalidad. Ese juego no se puede ganar.</strong></li>
+</ul>
+
+<hr>
+<p style="color:#718096;font-size:0.85em;margin-top:24px"><em>Análisis construido con datos verificados de: DANE (proyecciones de población), UNFPA Colombia, Minsalud (SABE 2015), enlace.com.co (costos laborales 2025), Computrabajo 2025 (salarios de mercado), Activated Insights Benchmarking Report 2024-2025 (turnover EE.UU.), Clarify Capital / Careswitch (márgenes home care EE.UU.). Los supuestos están marcados explícitamente. Las cifras de mercado son estimaciones de orden de magnitud — no deben usarse para un modelo financiero de inversión sin validación adicional con datos primarios.</em></p>
+
+</div>
+</body>
+</html>
